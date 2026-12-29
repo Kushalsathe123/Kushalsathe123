@@ -40,7 +40,6 @@ GATE 2026 qualified. Microsoft Certified: Azure Data Fundamentals (DP-900).
 ## Latest pushes
 
 <!-- latest:start -->
-- [alcovia-onboarding-engine](https://github.com/Kushalsathe123/alcovia-onboarding-engine), C#, Dec 2026
 - [Portfolio_Kushal](https://github.com/Kushalsathe123/Portfolio_Kushal), TypeScript, Dec 2026
 - [Astrotype_Game](https://github.com/Kushalsathe123/Astrotype_Game), TypeScript, May 2026
 - [Allocation-Dashboard](https://github.com/Kushalsathe123/Allocation-Dashboard), TypeScript, Apr 2026
