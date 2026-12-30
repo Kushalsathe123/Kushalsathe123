@@ -141,15 +141,15 @@ def figure(theme):
 
 def release(theme):
     t = THEMES[theme]
-    css = ('.i{animation:i 8s infinite}@keyframes i{0%,8%{opacity:.25}14%,92%{opacity:1}100%{opacity:.25}}'
-           '.j{transform-origin:40px 0;animation:j 8s linear infinite}@keyframes j{0%,6%{transform:scaleX(0)}60%,100%{transform:none}}')
+    css = ("".join(f'.i{n}{{animation:i{n} 8s infinite;animation-delay:-6s}}@keyframes i{n}{{0%,{a}%{{opacity:0}}{a+3}%,96%{{opacity:1}}100%{{opacity:0}}}}' for n, a in enumerate((4, 23, 41, 58)))
+           + '.j{transform-origin:40px 0;animation:j 8s linear infinite}@keyframes j{0%,6%{transform:scaleX(0)}60%,96%{transform:none;opacity:1}100%{transform:none;opacity:0}}')
     b = label("How it ships", 28, 40, t["soft"])
     b += f'<path d="M40 84H372" stroke="{t["line"]}" stroke-width="2"/><path class="j" style="animation-delay:-6s" d="M40 84H372" stroke="{t["accent"]}" stroke-width="2"/>'
     for i, (big, small) in enumerate((("Push", "Git"), ("Build", "Actions"), ("Sign-off", "Client"), ("Live", "Azure"))):
         x = 40 + i*110.7
         a = "start" if i == 0 else "end" if i == 3 else "middle"
         tx = 28 if i == 0 else 384 if i == 3 else x
-        b += f'<circle cx="{x:.1f}" cy="84" r="9" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="2"/><g class="i" style="animation-delay:{i*1.4-6:.1f}s"><circle cx="{x:.1f}" cy="84" r="9" fill="{t["accent"]}"/></g>'
+        b += f'<circle cx="{x:.1f}" cy="84" r="9" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="2"/><g class="i{i}"><circle cx="{x:.1f}" cy="84" r="9" fill="{t["accent"]}"/></g>'
         b += text(big, tx, 122, 16, t["ink"], 650, -.01, a) + label(small, tx, 140, t["soft"], 9.5, a)
     b += text("Nothing goes out without a yes.", 28, 182, 19, t["soft"], face="serif")
     save("release", theme, 412, 212, "Release path: push, build in GitHub Actions, client sign-off, live on Azure.", css, b)

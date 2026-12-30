@@ -3,7 +3,7 @@ import json, os, re, subprocess
 from datetime import datetime
 
 USER, SHOW = "Kushalsathe123", 4
-SKIP = {USER, "neetcode-submissions", "Kushal_Notes", "Kushal_Portfolio"}
+SKIP = {USER, "neetcode-submissions", "Kushal_Notes", "Kushal_Portfolio", "alcovia-onboarding-engine"}
 
 out = subprocess.run(["gh", "api", f"users/{USER}/repos?sort=pushed&per_page=50&type=owner"],
                      capture_output=True, encoding="utf-8", check=True, timeout=60).stdout
