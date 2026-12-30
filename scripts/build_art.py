@@ -1,4 +1,4 @@
-"""Builds every SVG in assets/ (dark + light). Text is outlined, so it looks the same on every device.
+"""Builds every SVG in assets/v2/ (dark + light). Rename the folder when the art changes, so browsers do not mix cached images. Text is outlined, so it looks the same on every device.
 Needs fonttools and Segoe UI Variable (Windows 11). Run: python scripts/build_art.py"""
 import math
 import os
@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "v2")
 THEMES = {
     "dark": dict(bg="#131419", line="#2C2D35", ink="#F1EFE9", soft="#A3A4AE", accent="#F0625F", tint="#4A2226", cell="#22232B", dot="#7E808C", ok="#F1EFE9"),
     "light": dict(bg="#FCFCFA", line="#E4E3DD", ink="#171820", soft="#5D5E68", accent="#C81E1E", tint="#F8DADA", cell="#F1F1EE", dot="#8A8B93", ok="#171820"),
